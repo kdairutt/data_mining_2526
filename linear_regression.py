@@ -22,12 +22,11 @@ def linear_regression(sum_x, sum_y, sum_xy, sum_x_squared, n):
     
     return coefficient_a, coefficient_b
 
+def main():
+    X = [43, 21, 25, 42, 57, 59]
+    Y = [99, 65, 79, 75, 87, 81]
 
-
-X = [43, 21, 25, 42, 57, 59]
-Y = [99, 65, 79, 75, 87, 81]
-
-a, b = linear_regression(
+    a, b = linear_regression(
     sum_of_variable(X), 
     sum_of_variable(Y), 
     sum_of_multiplied_variables([X, Y]), 
@@ -35,6 +34,7 @@ a, b = linear_regression(
     len(X)
     )
 
-print(sum_of_variable(X), sum_of_variable(Y), sum_of_multiplied_variables([X, Y]), sum_of_squared_variables(X))
-print(a, b)
-print(f"Denklem = {b:.2f} X + {a:.2f}")
+    print(f"Denklem = {b:.2f} X + {a:.2f}")
+
+if __name__ == "__main":
+    main()
