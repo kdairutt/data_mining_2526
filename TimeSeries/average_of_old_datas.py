@@ -1,11 +1,14 @@
 #Forecasting Method: Using previous datas' average as the forecast
 
 def forecast(tseries):
-    pass
+    forecastes = [sum(tseries[:i]) / i for i in range(1, len(tseries))]
+    return forecastes
 
 def forecast_error(tseries): 
     fcasts = forecast(tseries)
-    f_errors = [tseries[i] - fcasts[i - 1] for i in range(1, len(fcasts) + 1)]
+    f_errors = []
+    for i in range(1, len(tseries)):
+        f_errors.append(tseries[i] - fcasts[i - 1])
     return f_errors
 
 def abs_values(values): 
@@ -23,7 +26,7 @@ def perc_forecast_error(tseries, errors):
 def abs_perc_forecast_error(errors):
     return abs_values(errors)
 
-def most_recent_value(tseries): 
+def average_of_older_datas(tseries): 
     forecasts = forecast(tseries)
     forecastErrors = forecast_error(tseries)
     absForecastErrors = abs_forecast_error(forecastErrors)
@@ -51,7 +54,7 @@ def main():
                ]
     
     TimeSeries = [17,21,19,23,18,16,20,18,22,20,15,22]
-    values = most_recent_value(TimeSeries)
+    values = average_of_older_datas(TimeSeries)
     i = 0
     for value in values:
         print(f"{headers[i]}\n")
